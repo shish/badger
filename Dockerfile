@@ -12,6 +12,8 @@ COPY package.json package-lock.json /app/
 WORKDIR /app
 RUN npm install
 COPY . /app
+RUN echo node_modules > .gitignore
+RUN npm run check
 RUN npm run build
 
 # dev mode - install dev tools, files will be bind-mounted at /app
