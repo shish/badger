@@ -10,7 +10,7 @@ FROM alpine:latest AS fe_build
 RUN apk add --no-cache nodejs npm
 COPY package.json package-lock.json /app/
 WORKDIR /app
-RUN npm install
+RUN npm ci
 COPY . /app
 RUN echo node_modules > .gitignore
 RUN npm run check
